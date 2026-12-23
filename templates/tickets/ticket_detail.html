@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ ticket.title }}</h1>
+<p>{{ ticket.description|linebreaksbr }}</p>
+<ul class="list-group mb-3">
+    <li class="list-group-item">Priority: {{ ticket.priority }}</li>
+    <li class="list-group-item">Category: {{ ticket.category.name }}</li>
+    <li class="list-group-item">Reporter: {{ ticket.reporter.username }}</li>
+    <li class="list-group-item">Created: {{ ticket.created_at|date:"d M Y" }}</li>
+</ul>
+<a class="btn btn-secondary" href="{% url 'ticket_list' %}">Back to list</a>
+{% if user == ticket.reporter %}
+<a class="btn btn-primary" href="{% url 'ticket_edit' ticket.pk %}">Edit</a>
+{% endif %}
+{% endblock %}
